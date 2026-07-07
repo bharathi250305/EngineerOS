@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import TaskCard from "./components/TaskCard";
 import ProgressCard from "./components/ProgressCard";
+import "./index.css";
 
 function App() {
   return (
@@ -9,9 +10,15 @@ function App() {
 
       <h2>Welcome Bharathi 👋</h2>
 
-      <TaskCard />
+      <div className="dashboard">
+        <div className="card">
+          <TaskCard />
+        </div>
 
-      <ProgressCard />
+        <div className="card">
+          <ProgressCard />
+        </div>
+      </div>
     </div>
   );
 }
