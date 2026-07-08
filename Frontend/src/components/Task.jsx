@@ -1,9 +1,17 @@
+import { useState } from "react";
+
 function Task(props) {
+
+  const [completed, setCompleted] = useState(false);
+
   return (
-    <div style={{ marginBottom: "10px" }}>
+    <div>
       <label>
-        <input type="checkbox" />
-        {" "}
+        <input
+          type="checkbox"
+          checked={completed}
+          onChange={() => setCompleted(!completed)}
+        />
         {props.name}
       </label>
     </div>
