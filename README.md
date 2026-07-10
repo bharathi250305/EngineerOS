@@ -20,4 +20,26 @@ A personal career management dashboard for Electronics & Instrumentation enginee
 
 ## Status
 
-🚧 Under Development
+
+
+## Concepts Learned
+- useState
+- Controlled Components
+- onChange
+- onClick
+- onKeyDown
+- map()
+- filter()
+
+## Features Added
+- Add new task
+- Delete task
+- Progress counter
+- Strike-through completed tasks
+- Professional card layout
+
+## What I Understood
+Today I learned how React updates state when users interact with the UI. I also learned how to create and remove items from an array without modifying the original array directly.
+
+## Next
+Persist tasks using Local Storage.

@@ -1,14 +1,21 @@
-function Task({ name, completed, onToggle }) {
+function Task({ name, completed, onToggle, onDelete }) {
   return (
-    <div>
-      <label>
+    <div className="task">
+      <div className="task-left">
         <input
           type="checkbox"
           checked={completed}
           onChange={onToggle}
         />
-        {name}
-      </label>
+
+        <label className={completed ? "completed" : ""}>
+          {name}
+        </label>
+      </div>
+
+      <button className="delete-btn" onClick={onDelete}>
+        🗑
+      </button>
     </div>
   );
 }

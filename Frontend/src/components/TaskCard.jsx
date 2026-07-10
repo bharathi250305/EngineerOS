@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Task from "./Task";
+import "./taskcard.css";
 
 function TaskCard() {
   const [tasks, setTasks] = useState([
@@ -11,6 +12,10 @@ function TaskCard() {
     { id: 6, name: "Resume Review", completed: false },
   ]);
 
+  const [newTask, setNewTask] = useState("");
+
+  const completedTasks = tasks.filter((task) => task.completed).length;
+
   function toggleTask(id) {
     const updatedTasks = tasks.map((task) =>
       task.id === id
@@ -21,14 +26,30 @@ function TaskCard() {
     setTasks(updatedTasks);
   }
 
-  const completedTasks = tasks.filter((task) => task.completed).length;
+  function addTask() {
+    if (newTask.trim() === "") return;
+
+    const task = {
+      id: Date.now(),
+      name: newTask,
+      completed: false,
+    };
+
+    setTasks([...tasks, task]);
+    setNewTask("");
+  }
+
+  function deleteTask(id) {
+    const updatedTasks = tasks.filter((task) => task.id !== id);
+    setTasks(updatedTasks);
+  }
 
   return (
-    <div>
-      <h2>Today's Tasks</h2>
+    <div className="task-card">
+      <h2>EngineerOS</h2>
 
       <p>
-        Completed: {completedTasks} / {tasks.length}
+        {completedTasks} / {tasks.length} Completed
       </p>
 
       {tasks.map((task) => (
@@ -37,8 +58,23 @@ function TaskCard() {
           name={task.name}
           completed={task.completed}
           onToggle={() => toggleTask(task.id)}
+          onDelete={() => deleteTask(task.id)}
         />
       ))}
+
+      <div className="add-task">
+        <input
+          type="text"
+          placeholder="Enter today's task..."
+          value={newTask}
+          onChange={(e) => setNewTask(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") addTask();
+          }}
+        />
+
+        <button onClick={addTask}>+</button>
+      </div>
     </div>
   );
 }
