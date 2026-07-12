@@ -1,20 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Task from "./Task";
 import "./taskcard.css";
 
 function TaskCard() {
-  const [tasks, setTasks] = useState([
-    { id: 1, name: "Certification (1 hour)", completed: false },
-    { id: 2, name: "Embedded / PLC Practice", completed: false },
-    { id: 3, name: "EngineerOS Development", completed: false },
-    { id: 4, name: "Write Technical Blog", completed: false },
-    { id: 5, name: "Apply 5 Jobs", completed: false },
-    { id: 6, name: "Resume Review", completed: false },
-  ]);
+  const [tasks, setTasks] = useState(() => {
+    const savedTasks = localStorage.getItem("tasks");
+
+    if (savedTasks) {
+      return JSON.parse(savedTasks);
+    }
+
+    return [
+      { id: 1, name: "Certification (1 hour)", completed: false },
+      { id: 2, name: "Embedded / PLC Practice", completed: false },
+      { id: 3, name: "EngineerOS Development", completed: false },
+      { id: 4, name: "Write Technical Blog", completed: false },
+      { id: 5, name: "Apply 5 Jobs", completed: false },
+      { id: 6, name: "Resume Review", completed: false },
+    ];
+  });
 
   const [newTask, setNewTask] = useState("");
 
-  const completedTasks = tasks.filter((task) => task.completed).length;
+  // Save tasks whenever they change
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
+  const completedTasks = tasks.filter(
+    (task) => task.completed
+  ).length;
 
   function toggleTask(id) {
     const updatedTasks = tasks.map((task) =>
@@ -40,7 +55,10 @@ function TaskCard() {
   }
 
   function deleteTask(id) {
-    const updatedTasks = tasks.filter((task) => task.id !== id);
+    const updatedTasks = tasks.filter(
+      (task) => task.id !== id
+    );
+
     setTasks(updatedTasks);
   }
 
@@ -69,7 +87,9 @@ function TaskCard() {
           value={newTask}
           onChange={(e) => setNewTask(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter") addTask();
+            if (e.key === "Enter") {
+              addTask();
+            }
           }}
         />
 

@@ -13,7 +13,10 @@ function Task({ name, completed, onToggle, onDelete }) {
         </label>
       </div>
 
-      <button className="delete-btn" onClick={onDelete}>
+      <button
+        className="delete-btn"
+        onClick={onDelete}
+      >
         🗑
       </button>
     </div>
