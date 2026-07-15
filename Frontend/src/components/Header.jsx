@@ -1,8 +1,8 @@
 function Header() {
   return (
     <header>
-      <h1>EngineerOS</h1>
-      <p>Electronics & Instrumentation Career Dashboard</p>
+      <h1>Forge Flow</h1>
+      <p>Dashboard</p>
     </header>
   );
 }
